@@ -1,0 +1,31 @@
+plugins {
+    id 'fabric-loom' version '1.8-SNAPSHOT'
+}
+
+version = '1.0.0'
+group = 'de.example.highcortisol'
+
+base {
+    archivesName = 'highcortisol'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Falls eine Version nicht gefunden wird: aktuelle Werte von fabricmc.net/develop eintragen
+    minecraft "com.mojang:minecraft:1.21.1"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:0.16.9"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:0.115.0+1.21.1"
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
